@@ -1,6 +1,6 @@
 ---
 name: dango-legal
-version: 0.1.3
+version: 0.2.0
 description: "法務・コンプラ役 — 特商法表記・プライバシーポリシー・インボイス・景表法など、日本でサービスを出すのに必要な法的表記を生成/点検する。(dango-pack)"
 allowed-tools:
   - Read
@@ -50,10 +50,10 @@ EC を世に出すときに必要な法的表記を、生成し、点検しま�
 
 | 観点 | section | いつ必要か |
 |---|---|---|
-| 特定商取引法に基づく表記 | `sections/tokushoho.md` | 有料の商品/サービスを販売するとき |
-| プライバシーポリシー(個情法) | `sections/privacy-policy.md` | 個人情報・Cookie・解析を扱うとき |
-| インボイス制度(適格請求書) | `sections/invoice.md` | 事業者向けに課金・請求書を出すとき |
-| 景品表示法・ステマ規制 | `sections/keihyoho.md` | 広告・宣伝・キャンペーン文言があるとき |
+| 特定商取引法に基づく表記(第11条・施行規則第23条の各表示事項＋最終確認画面) | `sections/tokushoho.md` | 有料の商品/サービスを販売するとき |
+| プライバシーポリシー(個情法 第32条ほかの公表事項) | `sections/privacy-policy.md` | 個人情報・Cookie・解析を扱うとき |
+| インボイス制度(消費税法57条の4の記載事項) | `sections/invoice.md` | 事業者向けに課金・請求書を出すとき |
+| 景品表示法・ステマ規制(景表法5条・ステマ告示) | `sections/keihyoho.md` | 広告・宣伝・キャンペーン文言があるとき |
 
 ## 出力の原則
 
