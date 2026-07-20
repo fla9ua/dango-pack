@@ -5,6 +5,8 @@
 [セマンティックバージョニング](https://semver.org/lang/ja/) を採用します。
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-07-20
 ### Added
 - 新役割 `dango-seo`(SEO/AIO担当)。メタ情報・OGP、構造化データ(JSON-LD)、
   クロール/インデックス制御(robots.txt・sitemap.xml)に加え、AIクローラ対応
