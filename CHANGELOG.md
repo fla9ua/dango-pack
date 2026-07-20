@@ -5,6 +5,16 @@
 [セマンティックバージョニング](https://semver.org/lang/ja/) を採用します。
 
 ## [Unreleased]
+### Added
+- 新役割 `dango-seo`(SEO/AIO担当)。メタ情報・OGP、構造化データ(JSON-LD)、
+  クロール/インデックス制御(robots.txt・sitemap.xml)に加え、AIクローラ対応
+  (llms.txt、GPTBot/ClaudeBot/PerplexityBot等のUA別許可方針、回答ファースト構成)
+  の5観点を点検/雛形生成する。`dango-review`(日本語UI)・`dango-legal`(法的表記)
+  とは独立し、`dango-run` のゲートには接続しない(単発利用が主軸)。
+- `bin/install.mjs` にスキル選択機能。`--only=dango-review,dango-seo` で導入対象を
+  指定できるほか、TTYで引数無し実行時は番号選択の対話プロンプトが出る(非対話環境
+  では従来どおり全スキルを導入)。選択したスキルだけが `~/.claude/CLAUDE.md` の
+  役割ガイドにも反映されるよう、注入テンプレートを行単位でフィルタする。
 
 ## [0.3.0] - 2026-07-06
 ### Changed

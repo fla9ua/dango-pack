@@ -20,6 +20,12 @@ node bin/install.mjs
 - 完了したら「Claude Code を再読込(再起動 or 新規セッション)してください」と伝える。
 - 失敗時は `node --version`(18 以上か)と `~/.claude/skills/` の書き込み権限を確認する。
 
+**一部の役割だけ入れたい場合**は、Bash 経由で実行すると標準入力が TTY にならず
+対話選択が効かないため、`node bin/install.mjs` を素で実行する前に「全部入れるか
+/一部だけか」をユーザーに確認し、一部でよければ役割名を聞いて
+`node bin/install.mjs --only=dango-review,dango-seo` のように `--only` で指定する
+(選べる役割名は `ls skills/` で確認できる)。
+
 ## 更新
 
 「**更新して**」「最新にして」等と言われたら:
