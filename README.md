@@ -5,7 +5,7 @@
 <h1 align="center">dango-pack(団子パック)</h1>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![version](https://img.shields.io/badge/version-0.1.3-blue.svg)
+![version](https://img.shields.io/badge/version-0.4.0-blue.svg)
 [![CI](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml)
 
 > 日本の開発現場に、母語と日本の文脈で動く役割を。
