@@ -6,6 +6,17 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-04
+### Added
+- 新役割 `dango-pr`(日本語PRレビュー役)。日本の開発コミュニティで定着した
+  `[must]/[imo]/[nits]/[ask]/[fyi]` ラベル慣習とクッション言葉を使い、PRの
+  レビューコメントを柔らかいトーンで生成/投稿する。指摘内容の発見(バグハント)は
+  `/code-review` や `dango-review` に譲り、**伝え方(ラベル・トーン)** に専念する。
+  `sections/label-taxonomy.md`(5ラベルの使い分け)・`sections/cushion-phrases.md`
+  (前置き・褒め・質問・クローズの言い回し集)・`templates/pr-review.md`
+  (出力テンプレート)を含む。`dango-seo`/`dango-legal` と同様、`dango-run` の
+  ゲートには接続しない(単発利用が主軸)。
+
 ## [0.5.0] - 2026-12-04
 ### Added
 - `dango-review` の点検観点を5→9に拡充。新規4観点を追加:
