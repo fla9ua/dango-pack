@@ -24,5 +24,17 @@
 ### IME・タイポグラフィ
 {{findings_ime}}
 
+### 敬語・文体
+{{findings_keigo}}
+
+### アクセシビリティ
+{{findings_accessibility}}
+
+### 通貨・数値フォーマット
+{{findings_currency}}
+
+### 機種依存文字
+{{findings_kishu}}
+
 ## 日本語観点以外で気づいた点(参考)
 {{findings_other}}

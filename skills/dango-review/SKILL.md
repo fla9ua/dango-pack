@@ -1,7 +1,7 @@
 ---
 name: dango-review
-version: 0.1.3
-description: "日本語レビュー役 — 全角半角・和暦・禁則・郵便番号/住所・IME/組版など、日本語プロダクト特有の地雷を自動指摘する。(dango-pack)"
+version: 0.2.0
+description: "日本語レビュー役 — 全角半角・和暦・禁則・郵便番号/住所・IME/組版・敬語/文体・アクセシビリティ・通貨/数値・機種依存文字など、日本語プロダクト特有の地雷を自動指摘する。(dango-pack)"
 allowed-tools:
   - Read
   - Grep
@@ -75,7 +75,7 @@ git diff --name-only HEAD 2>/dev/null || true
 5. **直すか聞く** — 重大指摘があれば `AskUserQuestion` で「今すぐ直すか/記録だけか」
    を確認し、許可されたら `Edit` で修正する。
 
-## 点検する5観点(各 sections を参照)
+## 点検する9観点(各 sections を参照)
 
 | 観点 | section | 代表的な地雷 |
 |---|---|---|
@@ -84,6 +84,10 @@ git diff --name-only HEAD 2>/dev/null || true
 | 禁則処理・折り返し | `sections/kinsoku.md` | 行頭/行末禁則、`word-break` の誤用、英単語途中での改行 |
 | 郵便番号・住所 | `sections/address-zip.md` | 7桁/ハイフン不統一、住所オートコンプリート欠如、全角入力 |
 | IME・タイポグラフィ | `sections/ime-typography.md` | IME変換中の誤確定、日本語フォント未指定、文字数カウント崩れ |
+| 敬語・文体 | `sections/keigo-buntai.md` | ですます/だ・である混在、二重敬語、CTA・エラー文のトーン崩れ |
+| アクセシビリティ | `sections/accessibility.md` | JIS X 8341-3未対応、ふりがな欠如、alt/aria-labelの形骸化 |
+| 通貨・数値フォーマット | `sections/currency-number.md` | 桁区切り欠如、ロケール未指定、税込/税抜の無表記、負数表記の不統一 |
+| 機種依存文字 | `sections/kishu-izon-moji.md` | 丸数字・単位合字・㈱㍻等、メール/CSV/帳票での文字化け |
 
 ## 出力の原則
 
