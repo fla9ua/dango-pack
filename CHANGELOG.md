@@ -6,6 +6,21 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-04
+### Added
+- `dango-review` の点検観点を5→9に拡充。新規4観点を追加:
+  - **敬語・文体**(`sections/keigo-buntai.md`) — ですます/だ・である調の混在、
+    二重敬語、CTA・エラーメッセージのトーン崩れ。
+  - **アクセシビリティ**(`sections/accessibility.md`) — JIS X 8341-3 準拠対象の
+    判定、ふりがな・ルビ、alt/aria-label の日本語品質、文字拡大時の崩れ。
+  - **通貨・数値フォーマット**(`sections/currency-number.md`) — 桁区切り・
+    ロケール明示・税込/税抜表記・負数表記(`▲`/`-`)の統一。
+  - **機種依存文字**(`sections/kishu-izon-moji.md`) — 丸数字・単位合字・
+    `㈱㍻` 等、メール/CSV/帳票をまたぐ経路での文字化け。
+  既存の `zenkaku-hankaku.md` にあった機種依存文字の簡易記述は
+  `kishu-izon-moji.md` に統合し、重複を解消。`SKILL.md` の観点表と
+  `templates/review.md` の出力枠も9観点に合わせて更新。
+
 ## [0.4.0] - 2026-07-20
 ### Added
 - 新役割 `dango-seo`(SEO/AIO担当)。メタ情報・OGP、構造化データ(JSON-LD)、
