@@ -5,7 +5,7 @@
 <h1 align="center">dango-pack(団子パック)</h1>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![version](https://img.shields.io/badge/version-0.4.0-blue.svg)
+![version](https://img.shields.io/badge/version-0.6.0-blue.svg)
 [![CI](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml)
 
 > 日本の開発現場に、母語と日本の文脈で動く役割を。
@@ -58,6 +58,7 @@ dango-pack は、これらの「日本でしか要らない仕事」を役割と
 | `dango-seo` | SEO/AIO担当 | メタ情報・構造化データ・robots/sitemap・AIクローラ対応(llms.txt等)を点検/生成 |
 | `dango-legal` | 法務・コンプラ | 特商法・個人情報保護法・インボイス・景表法を生成/点検 |
 | `dango-ship` | 出荷担当 | 日本語のコミット規約・PR本文で締める |
+| `dango-pr` | PRレビュアー | `[must]/[imo]/[nits]/[ask]/[fyi]` とクッション言葉で柔らかいレビューコメントを生成/投稿 |
 | `dango-incident` | 障害対応記録 | 障害報告書(社外/社内)とポストモーテムを日本の作法で作成 |
 
 各役割の点検観点は各スキルの `sections/` を参照

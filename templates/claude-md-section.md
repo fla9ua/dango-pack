@@ -9,6 +9,7 @@
 - `dango-seo` … SEO/AIOの点検(メタ情報・構造化データ・robots/sitemap・llms.txt等のAIクローラ対応)
 - `dango-legal` … 特商法 / プライバシーポリシー / インボイス / 景表法の生成・点検
 - `dango-ship` … 日本語のコミット規約・PR本文で締めるとき
+- `dango-pr` … PRにレビューコメントを書くとき([must]/[imo]/[nits]/[ask]/[fyi]で柔らかく)
 - `dango-incident` … 障害報告書(社外/社内)・ポストモーテムを書くとき
 
 **ユーザーの明示依頼を待たず、自発的に提案すること。**
