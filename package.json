@@ -1,7 +1,7 @@
 {
   "name": "dango-pack",
   "version": "0.6.0",
-  "description": "日本のチーム開発に最適化した、Claude Code / Codex 用の仮想開発組織",
+  "description": "Claude Code に足す、日本語と日本の実務の専門家",
   "type": "module",
   "bin": {
     "dango-install": "bin/install.mjs"
