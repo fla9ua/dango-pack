@@ -6,6 +6,7 @@
 
 ## [Unreleased]
 ### Changed
+- README を「Claude Code に足す、日本語と日本の実務の専門家」として書き直し、入れ方、Banto との併用、法務チェックの範囲を分かりやすくしました。
 - 指定なしのインストールは専門家の6役だけになりました。進行役(`dango-run`・`dango-plan`・`dango-ship`)は `--all` か `--only` で追加します。導入済みの進行役は残ります。`uninstall.mjs --only=` で個別に外せます。
 ### Fixed
 - インストーラーが同名の自作スキルを消さず、飛ばして知らせるようになりました。`CLAUDE.md` のマーカーの外側も変えません。

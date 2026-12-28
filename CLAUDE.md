@@ -14,6 +14,9 @@
 node bin/install.mjs
 ```
 
+- clone せずに、プラグインとしても入る(`claude plugin marketplace add fla9ua/dango-pack` のあと
+  `claude plugin install dango-pack@dango-pack`)。両方で入れると役が二重になるので、実行前に
+  `claude plugin list` を見て、プラグインで導入済みならそう伝え、どちらにするか確認する。
 - これは `skills/` を `~/.claude/skills/` にシンボリックリンクし、役割ガイドを
   `~/.claude/CLAUDE.md` に冪等に注入する(依存ゼロ・ビルド不要)。
 - 指定なしで入るのは専門家の6役(review / legal / seo / spec / pr / incident)と、導入済みの

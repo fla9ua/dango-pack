@@ -1,150 +1,157 @@
-<p align="center">
-  <img src="assets/logo.png" width="120" alt="dango-pack ロゴ:串に刺した三色団子">
-</p>
+<div align="center">
 
-<h1 align="center">dango-pack(団子パック)</h1>
+<img src="assets/logo.png" width="96" alt="dango-pack のロゴ。串に刺した三色団子">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![version](https://img.shields.io/badge/version-0.6.0-blue.svg)
-[![CI](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml)
+# dango-pack(団子パック)
 
-> 日本の開発現場に、母語と日本の文脈で動く役割を。
+Claude Code に足す、日本語と日本の実務の専門家
 
-**dango-pack(団子パック)** は、Claude Code / Codex の上で動く「仮想の開発組織」を、
-**日本でのソフトウェア開発に最適化**して与える OSS です。日本語レビュー・法務
-チェック・設計ドキュメントといった、**日本のチーム開発に必要なのに既存のAIツールが
-やってくれない役割**を AI が演じます。
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![version](https://img.shields.io/badge/version-0.6.0-blue.svg) [![CI](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml)
 
-名前の由来は串団子。**1本の串(進行役 `dango-run`)に複数の団子(各役割)を刺し、
-ひと皿(pack)で出す** —— というのがこのツールの形です。
+[入れ方](#入れ方) · [専門家の6役](#専門家の6役) · [Banto と一緒に使う](#banto-と一緒に使う) · [法務チェックの範囲](#法務チェックでできることできないこと)
 
-海外の同種ツール(Claude 公式 Agent Teams など)との違いは、**役割の中身が日本仕様**
-であること。とくにレビュー役は、英語圏のツールが決して見ない
-「日本語だけが踏む地雷」を点検します。
+</div>
 
-## なぜ作るか
+日本向けのアプリやサイトを Claude Code で作る人のためのプラグインです。日本語の画面の点検、日本の法的表記の確認、設計書や障害報告書の作成を頼めるようになります。進行は普段のやり方のままでも、[Banto](https://github.com/fla9ua/banto) などに任せてもかまいません。
 
-日本でソフトウェアを開発するチームは、
-
-- 全角半角・和暦・禁則・IME・住所など、日本語特有のバグを毎回踏む
-- 特商法・個人情報保護法・インボイスなど、日本の法的表記を見落とす
-- 設計書・障害報告など、日本の現場で求められるドキュメント作法がある
-- なのに既存のAIツールは英語前提で、これらを一切見てくれない
-
-dango-pack は、これらの「日本でしか要らない仕事」を役割として埋めます。
-個人開発から企業のチーム開発まで使えますが、**主軸は日本での実務的な開発**です。
-
-## 設計思想
-
-専用のワークフローエンジンは持ちません。**スキルがスキルを呼ぶ連鎖**と、
-サブエージェントによる並列、ファイルに残る成果物 —— この3つで「組織」を表現します。
-コードを書くのは Codex 連携・状態管理など「薄い自前層」だけ。本体は Markdown です。
+たとえば日本語レビュー(`dango-review`)は、まずスクリプトで次のような候補を拾います(`□` は全角スペース)。
 
 ```
-本体(役割・フロー) … Markdown スキル(skills/)
-薄い自前層         … Node スクリプト(bin/、ビルド不要・依存ゼロ)
-記憶・成果物       … ~/.dango-pack/projects/{repo}/
-ドライバ           … Claude Code(基盤)+ Codex(委譲先)
+src/SignupForm.html:2:10 半角カナ ﾌﾘｶﾞﾅ
+src/SignupForm.html:2:15 全角スペース □
+src/SignupForm.html:3:25 全角英数字 １２３
+src/SignupForm.html:4:6 機種依存文字 ㈱
+src/date.ts:1:32 元号の決め打ち 令和${
 ```
 
-## 役割
+これは指摘ではなく候補で、Claude が前後を読んで判断します。禁則、郵便番号・住所の入力、IME 変換中の Enter、敬語・文体、アクセシビリティ、金額や数値の書き方なども点検します。
 
-| スキル | 役割 | 何をするか |
-|---|---|---|
-| `dango-run` | リードエンジニア(進行役) | 計画→実装→レビュー→出荷を連鎖させる |
-| `dango-plan` | PdM | 要望を要件・受け入れ条件・作業分解に落とす |
-| `dango-spec` | 設計担当 | 要件定義書/基本設計書/詳細設計書を日本の作法で生成 |
-| **`dango-review`** | **日本語レビュアー ★核** | 全角半角・和暦・禁則・住所・IME/組版・敬語/文体・アクセシビリティ・通貨/数値・機種依存文字の9観点を点検 |
-| `dango-seo` | SEO/AIO担当 | メタ情報・構造化データ・robots/sitemap・AIクローラ対応(llms.txt等)を点検/生成 |
-| `dango-legal` | 法務・コンプラ | 特商法・個人情報保護法・インボイス・景表法を生成/点検 |
-| `dango-ship` | 出荷担当 | 日本語のコミット規約・PR本文で締める |
-| `dango-pr` | PRレビュアー | `[must]/[imo]/[nits]/[ask]/[fyi]` とクッション言葉で柔らかいレビューコメントを生成/投稿 |
-| `dango-incident` | 障害対応記録 | 障害報告書(社外/社内)とポストモーテムを日本の作法で作成 |
+## 入れ方
 
-各役割の点検観点は各スキルの `sections/` を参照
-(例: [`skills/dango-review/sections/`](skills/dango-review/sections/))。
-
-## 導入
-
-### 前提条件
-
-| 必要なもの | 確認コマンド | 備考 |
-|---|---|---|
-| Node.js ≥ 18 | `node --version` | Claude Code 利用者なら通常導入済み。追加ランタイム不要 |
-| Claude Code | `claude --version` | スキルを読み込む本体 |
-| git | `git --version` | クローン用 |
-| Codex CLI(任意) | `codex --version` | 工程をCodexに委譲したい場合のみ。無くても動く |
-
-### 手順
+Claude Code、git、Node.js 18 以上を用意して、ターミナルで次の2行を実行します。
 
 ```bash
-# 1. クローン
+claude plugin marketplace add fla9ua/dango-pack
+claude plugin install dango-pack@dango-pack
+```
+
+Claude Code を開き直したら、普通の日本語で頼めます。
+
+```
+会員登録画面の日本語をレビューして
+この有料プランを公開する前に、特商法とプライバシーポリシーを点検して
+今回の障害の報告書を、社外向けに下書きして
+```
+
+役を指定するときは `/dango-pack:dango-review` のように入力します。
+
+1つのプロジェクトだけに入れるには、そのフォルダで `install` に `--scope local`(自分だけ)か `--scope project`(設定をコミットして共有)を付けます。
+
+更新と削除のコマンドです。`--scope` を付けて入れた場合は、同じ指定を付けます。
+
+```bash
+# 更新(このあと Claude Code を開き直す)
+claude plugin marketplace update dango-pack
+claude plugin update dango-pack@dango-pack
+# 削除
+claude plugin uninstall dango-pack@dango-pack
+claude plugin marketplace remove dango-pack
+```
+
+## 専門家の6役
+
+| 役 | 何をするか | いつ使うか |
+|---|---|---|
+| `dango-review` | 全角半角、和暦、禁則、住所、IME・組版、敬語・文体、アクセシビリティ、通貨・数値、機種依存文字の9観点を点検 | 日本語の画面や帳票を変えたとき |
+| `dango-legal` | 特商法表記、プライバシーポリシー、インボイス、景表法・ステマ規制の点検と雛形 | 課金、個人情報、広告の文言があるとき |
+| `dango-seo` | メタ情報、構造化データ、robots・sitemap、AIクローラ対応(llms.txt など)の点検と生成 | 公開ページを作ったり大きく直したりしたとき |
+| `dango-spec` | 要件定義書、基本設計書、詳細設計書の作成と更新 | 着手前や引き継ぎで設計書が要るとき |
+| `dango-pr` | `[must]` `[imo]` `[nits]` `[ask]` `[fyi]` を付けた、やわらかいレビューコメントの作成と投稿(投稿前に確認) | プルリクエストにコメントするとき |
+| `dango-incident` | 社外・社内向けの障害報告書と、個人を責めないポストモーテム | 障害が収まったあと |
+
+点検の中身は、各スキルの `sections/`(例: [dango-review の観点](skills/dango-review/sections/))で読めます。
+
+## Banto と一緒に使う
+
+[Banto](https://github.com/fla9ua/banto) は、依頼を GitHub Issue に分けて計画・実装・レビューを進めるプラグインです。dango-pack は日本語と日本の実務の点検を受け持ちます。両方を入れて、次のように頼んでください。
+
+```
+/banto:banto 会員登録に住所入力を追加して。画面を変えた Issue は、マージ前に dango-review で点検して。
+```
+
+```
+/banto:banto 有料プランを追加して。料金ページと申込画面の Issue は、マージ前に dango-legal と dango-review で点検して。
+```
+
+自動で連携するわけではないので、点検してほしいことは依頼か `CLAUDE.md` に書きます。Banto は確認なしでマージまで進めることがあるので、先に [Banto の README](https://github.com/fla9ua/banto#readme) を読んでください。
+
+## 進行役(任意)
+
+別の進行役を使わない人向けに、計画から出荷までを順に進める3役があります。
+
+```bash
+claude plugin install dango-pack-lead@dango-pack
+```
+
+| 役 | 何をするか |
+|---|---|
+| `dango-run` | 計画、実装、日本語レビュー、出荷を順に回す。Codex CLI があれば実装の一部を任せられる |
+| `dango-plan` | 要望を要件、受け入れ条件、作業分解にする |
+| `dango-ship` | 日本語のコミットメッセージと PR 本文を整える |
+
+呼ぶときは `/dango-pack-lead:dango-run` のように入力します。更新と削除は、上のコマンドの `dango-pack@dango-pack` を `dango-pack-lead@dango-pack` に置き換えます。両方削除するときは、進行役を先に削除してください。
+
+## 法務チェックでできること・できないこと
+
+`dango-legal` は適法かどうかを保証しません。一般的な情報提供で、弁護士や税理士の代わりにはなりません。できるのは次の範囲です。
+
+- 必要な表記が見当たらない箇所を指摘する
+- 根拠の条文と、その確認日を示す
+- 記録してある法令の版が e-Gov の現行版と違えば知らせる
+- 確かめられなかったことと、専門家に確認すべき点を結果に書く
+
+告示やガイドラインの改定は自動では分かりません。版を比べるスクリプト(`law-check.mjs`)が e-Gov に送るのは法令IDだけです。これとは別に、点検のために Claude が読んだファイルの内容は、普段の Claude Code と同じように Claude に渡ります。
+
+## clone して使う
+
+`~/.claude/skills/` にリンクする方法です。プラグインと両方で入れると役が二重になるので、片方にしてください。
+
+<details>
+<summary>clone での入れ方、更新、削除、切り替え</summary>
+
+```bash
 git clone https://github.com/fla9ua/dango-pack.git
 cd dango-pack
-
-# 2. スキルを Claude Code に登録(~/.claude/skills/ にシンボリックリンク)
-node bin/install.mjs
+node bin/install.mjs                     # 専門家の6役(端末で実行すると番号で選べる)
+node bin/install.mjs --all               # 進行役も含めて全部
+node bin/install.mjs --only=dango-run    # 指定した役を追加
 ```
 
-指定なしで入るのは専門家の6役です。進行役(`dango-run`・`dango-plan`・`dango-ship`)は
-`--all` か `--only` で追加します。`linked: dango-review -> ...` のような行が出れば成功です。
-リポジトリを更新すれば(リンクなので)再インストール不要で反映されます。
-
-> 💡 **役割を選びたい場合**は、ターミナルで直接実行すると番号選択の
-> 対話プロンプトが出ます(Enterのみで専門家の役と導入済みの進行役)。スクリプト/CIから使う場合は
-> `node bin/install.mjs --only=dango-review,dango-seo` のようにカンマ区切りで
-> 指定してください(役割名は `ls skills/` で確認できます)。
-
-> 💡 コマンドを打たなくても、**クローンしたディレクトリで Claude Code に
-> 「インストールして」と頼むだけ**でも導入できます(リポジトリ直下の `CLAUDE.md`
-> に手順を書いてあるので、Claude Code が `node bin/install.mjs` を実行します)。
-> 「更新して」「アンインストールして」も同様です。
-
-### 動作確認
-
-1. Claude Code を再読込する(再起動、または新しいセッションを開く)。
-2. プロンプトで `/` を入力し、`dango-review` などが候補に出れば認識成功。
-3. 試しに呼び出す:
-
-   ```
-   /dango-review            # 変更を日本語観点でレビュー
-   /dango-run でログイン画面を追加して   # 計画から出荷まで通す(進行役を入れた場合)
-   ```
-
-成果物(レビュー結果・決定ログ)は `~/.dango-pack/projects/{リポジトリ名}/` に残ります。
-決定ログは `npm run decisions` でも確認できます。
-
-### 更新
+このフォルダで Claude Code に「インストールして」と頼んでも入ります。スキル名は `/dango-review` のように接頭辞なしです。`install.mjs` は、役を提案するための案内を `~/.claude/CLAUDE.md` に追記します。
 
 ```bash
-cd dango-pack
-git pull          # リンク済みなので再インストール不要
+git pull && node bin/install.mjs         # 更新
+node bin/uninstall.mjs                   # 全部外す
+node bin/uninstall.mjs --only=dango-run  # 指定した役だけ外す
 ```
 
-### アンインストール
+プラグインに切り替えるときは、先に `node bin/uninstall.mjs` を実行してから、[入れ方](#入れ方)の2行を実行します。clone に戻すときは、先にプラグインを削除します。
 
-```bash
-node bin/uninstall.mjs   # ~/.claude/skills/ の dango-pack リンクだけを外す
-node bin/uninstall.mjs --only=dango-run   # 指定した役だけ外す
-```
+</details>
 
-dango-pack 本体のディレクトリと成果物(`~/.dango-pack/`)は残ります。完全に消すには
-クローンしたディレクトリと `~/.dango-pack/` を手動で削除してください。
-
-### うまくいかないとき
+## うまくいかないとき
 
 | 症状 | 対処 |
 |---|---|
-| `/dango-*` が候補に出ない | Claude Code を完全に再起動。`ls ~/.claude/skills/` にリンクがあるか確認 |
-| `install.mjs` でエラー | `node --version` が 18 以上か確認。`~/.claude/skills/` の書き込み権限を確認 |
-| Codex委譲が動かない | `codex --version` が通るか確認。無ければその工程は自動でClaude側にフォールバック |
-| 既存スキルと名前が衝突 | `install.mjs` は飛ばして知らせます。入れ替えるなら、今のものを退避してから再実行 |
+| スキルが候補に出ない | Claude Code を完全に開き直す。`claude plugin list`(clone なら `ls ~/.claude/skills/`)で入っているか確かめる |
+| 同じ役が2つ出る | プラグインと clone の両方で入っています。`node bin/uninstall.mjs` で clone 側を外す |
+| `install.mjs` が役を飛ばす | 同じ名前のスキルがあります。表示された場所を退避してから再実行する |
+| スクリプトが動かない | `node --version` が 18 以上か確かめる |
 
-## ロードマップ
+## 成果物の保存先
 
-今後の予定・検討中の項目は [ROADMAP.md](ROADMAP.md) を参照。
-新しい役割の追加方法は [CONTRIBUTING.md](CONTRIBUTING.md) を参照。
+レビューや法務チェックの結果、設計書などは `~/.dango-pack/projects/{リポジトリ名}/` に保存します。プラグインを削除しても、このフォルダは残ります。
 
-## ライセンス
+## ロードマップと貢献
 
-MIT
+今後の予定は [ROADMAP.md](ROADMAP.md)、役の追加方法は [CONTRIBUTING.md](CONTRIBUTING.md) を見てください。提案や不具合は [Issue](https://github.com/fla9ua/dango-pack/issues) へどうぞ。ライセンスは [MIT](LICENSE) です。
