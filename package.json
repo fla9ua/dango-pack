@@ -1,6 +1,6 @@
 {
   "name": "dango-pack",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Claude Code に足す、日本語と日本の実務の専門家",
   "type": "module",
   "bin": {

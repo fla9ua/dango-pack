@@ -5,11 +5,8 @@
 [セマンティックバージョニング](https://semver.org/lang/ja/) を採用します。
 
 ## [Unreleased]
-### Changed
-- README を「Claude Code に足す、日本語と日本の実務の専門家」として書き直し、入れ方、Banto との併用、法務チェックの範囲を分かりやすくしました。
-- 指定なしのインストールは専門家の6役だけになりました。進行役(`dango-run`・`dango-plan`・`dango-ship`)は `--all` か `--only` で追加します。導入済みの進行役は残ります。`uninstall.mjs --only=` で個別に外せます。
-### Fixed
-- インストーラーが同名の自作スキルを消さず、飛ばして知らせるようになりました。`CLAUDE.md` のマーカーの外側も変えません。
+
+## [0.7.0] - 2026-12-29
 ### Added
 - Claude Code のプラグインとして入れられます。`claude plugin marketplace add fla9ua/dango-pack` のあと
   `claude plugin install dango-pack@dango-pack`(進行役は `dango-pack-lead@dango-pack`)。`install.mjs` と両方で入れると役が二重になります。
@@ -17,7 +14,13 @@
   候補を、最初にスクリプトで拾うようになりました(読み取りのみ。AI が前後を読んで判断します)。
 - `dango-legal`: 点検の前に、使っている条文が e-Gov の現行版と同じかを確かめるようにしました。つながらないときは
   「最新か未確認」と出ます。結果には、根拠の条文と版、確かめられなかったこと、専門家に確認すべき点が必ず載ります。
+
+### Changed
+- README を「Claude Code に足す、日本語と日本の実務の専門家」として書き直し、入れ方、Banto との併用、法務チェックの範囲を分かりやすくしました。
+- 指定なしのインストールは専門家の6役だけになりました。進行役(`dango-run`・`dango-plan`・`dango-ship`)は `--all` か `--only` で追加します。導入済みの進行役は残ります。`uninstall.mjs --only=` で個別に外せます。
+
 ### Fixed
+- インストーラーが同名の自作スキルを消さず、飛ばして知らせるようになりました。`CLAUDE.md` のマーカーの外側も変えません。
 - `dango-legal`: 条文と突き合わせ、返品の8日ルール(サービスは対象外)、ステマと課徴金(対象外)、
   外国の事業者へのデータ提供(委託でも原則は同意が必要)などの誤った説明を直しました。
 
@@ -111,7 +114,8 @@
 - 核となる日本語レビュー役(全角半角・和暦・禁則・郵便番号/住所・IME/組版)。
 - インストール/アンインストール、状態・決定ログ helper(Node・ビルド不要)。
 
-[Unreleased]: https://github.com/fla9ua/dango-pack/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/fla9ua/dango-pack/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/fla9ua/dango-pack/releases/tag/v0.7.0
 [0.2.0]: https://github.com/fla9ua/dango-pack/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/fla9ua/dango-pack/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/fla9ua/dango-pack/compare/v0.1.1...v0.1.2
