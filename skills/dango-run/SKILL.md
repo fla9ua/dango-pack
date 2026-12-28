@@ -40,9 +40,21 @@ triggers:
 ## フロー(feature)
 
 各ステップの成果物は `~/.dango-pack/projects/{repo}/` に保存し、次のステップへ渡す。
+役はプラグインで入れると `dango-pack:dango-review`、`dango-pack-lead:dango-ship` のように
+接頭辞が付く。入れ方に合う名前で呼ぶ。
+
+下の `<dango-pack>` は、次のコマンドが出力するフォルダに読み替える(最初に1回実行する)。
+
+```bash
+cd -P "${CLAUDE_SKILL_DIR}/../.." 2>/dev/null && ls bin/dango-state.mjs >/dev/null 2>&1 && pwd
+```
+
+何も出力されなければスクリプトが見つからない環境なので、`dango-state.mjs` を使う記録の手順は
+飛ばして続ける。そのときのゲートは、重大度「高」と実機の `fail` が残っていないかで判断し、
+実装⇄レビューの往復が 3 回を超えたら人間に渡す。
 
 0. **ループ初期化** — feature を始める前に往復カウンタを0に戻す:
-   `node bin/dango-state.mjs gate --reset`
+   `node "<dango-pack>/bin/dango-state.mjs" gate --reset`
 
 1. **計画 (PdM役 / `dango-plan`)**
    要望を要件・受け入れ条件・作業分解に落とす。`plan.md` を出力。
@@ -50,7 +62,8 @@ triggers:
 
 2. **実装 (実装役)**
    `plan.md` に沿って実装する。大きければサブエージェントに分割して振る。
-   コストを抑えたい工程は Codex に委譲してよい(`bin/dango-codex.mjs`)。
+   コストを抑えたい工程は Codex に委譲してよい
+   (`node "<dango-pack>/bin/dango-codex.mjs" "<指示文>"`)。
 
 3. **日本語レビュー (`dango-review`)** ★dango-packの核
    全角半角・和暦・禁則・郵便番号/住所・IME/組版を点検。`reviews/{日付}.md` と
@@ -60,7 +73,7 @@ triggers:
    **実際に動かした結果**をゲートに渡す。最低限「ビルド通過 / 起動 / 主要導線の
    スモーク」を試し、合否を記録する:
    ```bash
-   node bin/dango-state.mjs check --build pass --start pass --smoke fail
+   node "<dango-pack>/bin/dango-state.mjs" check --build pass --start pass --smoke fail
    ```
    - 名前(`--build` 等)は対象に合わせて自由に付けてよい。値は `pass`/`fail` のみ。
    - 実行手段は対象次第(`npm test` / `npm run build` / 起動しての手動確認 / ブラウザ
@@ -70,7 +83,7 @@ triggers:
 
 4. **ゲート判定** — 次の工程に進むかどうかは **自分で判断せず、コードに決めさせる**:
    ```bash
-   node bin/dango-state.mjs gate   # verdict.json + check.json + 往復回数から判定
+   node "<dango-pack>/bin/dango-state.mjs" gate   # verdict.json + check.json + 往復回数から判定
    ```
    ゲートは「レビュー重大度『高』が残る」**または**「実機チェックに `fail` がある」を
    阻害要因として扱う。出力末尾の `action=` に従う:
@@ -103,9 +116,9 @@ triggers:
 - 進む/戻る/エスカレートの判断は **`dango-state.mjs gate` の `action=` が一次情報**。
   これを自分の感覚で上書きしない(無限ループ防止と判断の一貫性のため)。
 - `gate` は判定を `decisions.log` に構造化1行で自動追記する。経緯を振り返るときは
-  `node bin/dango-state.mjs log` で読み戻す。
+  `node "<dango-pack>/bin/dango-state.mjs" log` で読み戻す。
 - ゲート以外の方針判断(計画の分岐など)を残したいときは
-  `node bin/dango-state.mjs decide "<判断と理由>"` を使う。
+  `node "<dango-pack>/bin/dango-state.mjs" decide "<判断と理由>"` を使う。
 
 ## 自律度(どこまで自分で進めるか)
 

@@ -10,6 +10,8 @@
 ### Fixed
 - インストーラーが同名の自作スキルを消さず、飛ばして知らせるようになりました。`CLAUDE.md` のマーカーの外側も変えません。
 ### Added
+- Claude Code のプラグインとして入れられます。`claude plugin marketplace add fla9ua/dango-pack` のあと
+  `claude plugin install dango-pack@dango-pack`(進行役は `dango-pack-lead@dango-pack`)。`install.mjs` と両方で入れると役が二重になります。
 - `dango-review` が、全角英数字・半角カナ・機種依存文字・全角スペース・元号の決め打ちの
   候補を、最初にスクリプトで拾うようになりました(読み取りのみ。AI が前後を読んで判断します)。
 - `dango-legal`: 点検の前に、使っている条文が e-Gov の現行版と同じかを確かめるようにしました。つながらないときは

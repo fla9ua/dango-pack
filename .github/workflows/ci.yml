@@ -17,6 +17,11 @@ jobs:
         run: node bin/validate.mjs
       - name: テスト
         run: node --test
+      # ログインは要らない。新しい版が出ただけで CI が落ちないように版を固定する。
+      - name: プラグイン定義の検証
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.358
+          claude plugin validate --strict .claude-plugin/marketplace.json
       - name: bin ヘルパのスモーク
         run: |
           node bin/dango-state.mjs path

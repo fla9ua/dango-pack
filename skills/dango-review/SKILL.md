@@ -43,8 +43,13 @@ mkdir -p ~/.dango-pack/projects/"$repo"/reviews
 git diff --name-only HEAD 2>/dev/null || true
 ```
 
-> 補足: dango-pack を clone 済みなら `node <dango-pack>/bin/dango-state.mjs init review`
-> でも保存先を用意できる(決定ログ連携が要るとき)。本スキル単体は上の `mkdir` で十分。
+> 補足: 決定ログ連携が要るときは、記録スクリプトでも保存先を用意できる。ふだんは上の
+> `mkdir` で十分。
+>
+> ```bash
+> state="$(cd -P "${CLAUDE_SKILL_DIR}/../.." 2>/dev/null && pwd)/bin/dango-state.mjs"
+> if [ -f "$state" ]; then node "$state" init review; fi
+> ```
 
 ## 進め方
 
@@ -65,7 +70,8 @@ git diff --name-only HEAD 2>/dev/null || true
    飛ばして、従来どおり各 section の Grep で点検する。
 3. **観点ごとに点検する** — このスキル内の各 `sections/*.md` を読み、そこに書かれた
    検出パターンで `Grep` / `Read` する。観点は独立なので **サブエージェント
-   (Agent ツール)で並列に走らせてよい**(`jp-reviewer`)。並列化はコンテキストの
+   (Agent ツール)で並列に走らせてよい**(`dango-pack:jp-reviewer`。無ければ汎用の
+   サブエージェント)。並列化はコンテキストの
    節約(親に検出ノイズを溜めない)とコスト分散が目的。
    **必ず次の契約で渡す:** 親が当該 `sections/{観点}.md` を `Read` し、**その本文を
    そのままプロンプトに展開して** サブエージェントに渡す。パスだけを渡して
@@ -73,14 +79,18 @@ git diff --name-only HEAD 2>/dev/null || true
    解決できないため空振りする)。渡すのは「観点名・検出ルール本文・対象ファイル群」と、手順2のうちその観点の候補。
 4. **指摘をまとめる** — このスキル内の `templates/review.md` の体裁で
    `~/.dango-pack/projects/{repo}/reviews/{日付}.md` に保存し、要約を会話に返す。
-5. **判定を機械可読で残す** — dango-pack を clone 済みなら、重大度の件数を
+5. **判定を機械可読で残す** — 記録スクリプトがあれば、重大度の件数を
    `verdict.json` に書き出す。これが `dango-run` のゲート判定(continue/戻り/
    エスカレート)の唯一の入力になる。**散文の件数だけで済ませない。**
    ```bash
-   node <dango-pack>/bin/dango-state.mjs verdict \
-     --high <高の件数> --mid <中の件数> --low <低の件数> \
-     --branch "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
+   state="$(cd -P "${CLAUDE_SKILL_DIR}/../.." 2>/dev/null && pwd)/bin/dango-state.mjs"
+   if [ -f "$state" ]; then
+     node "$state" verdict \
+       --high <高の件数> --mid <中の件数> --low <低の件数> \
+       --branch "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
+   fi
    ```
+   何も出力されなければスクリプトが見つからない環境なので、この手順は飛ばして続ける。
    この `verdict` は**確認を取らず自動で実行してよい**(状態ファイルを書くだけの
    非破壊操作)。`dango-run` から呼ばれたとき・後続でゲート判定が要るときは必ず出す。
    日本語観点と無関係な単発レビューでのみ省略可。
