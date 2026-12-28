@@ -1,7 +1,7 @@
 ---
 name: dango-run
 version: 0.2.0
-description: "dango-packのオーケストレータ — 計画→実装→日本語レビュー→出荷を順に回し、足りない役割をAIが演じる。(dango-pack)"
+description: "dango-packのオーケストレータ — 計画→実装→日本語レビュー→出荷を順に回し、足りない役割をAIが演じる。Banto など別の進行役を使うときは使わない。(dango-pack)"
 allowed-tools:
   - Read
   - Grep

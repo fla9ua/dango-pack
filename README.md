@@ -86,11 +86,12 @@ cd dango-pack
 node bin/install.mjs
 ```
 
-`linked: dango-review -> ...` のような行が役割の数だけ出れば成功です。
+指定なしで入るのは専門家の6役です。進行役(`dango-run`・`dango-plan`・`dango-ship`)は
+`--all` か `--only` で追加します。`linked: dango-review -> ...` のような行が出れば成功です。
 リポジトリを更新すれば(リンクなので)再インストール不要で反映されます。
 
-> 💡 **一部の役割だけ入れたい場合**は、ターミナルで直接実行すると番号選択の
-> 対話プロンプトが出ます(Enterのみで全部)。スクリプト/CIから使う場合は
+> 💡 **役割を選びたい場合**は、ターミナルで直接実行すると番号選択の
+> 対話プロンプトが出ます(Enterのみで専門家の役と導入済みの進行役)。スクリプト/CIから使う場合は
 > `node bin/install.mjs --only=dango-review,dango-seo` のようにカンマ区切りで
 > 指定してください(役割名は `ls skills/` で確認できます)。
 
@@ -107,7 +108,7 @@ node bin/install.mjs
 
    ```
    /dango-review            # 変更を日本語観点でレビュー
-   /dango-run でログイン画面を追加して   # 計画から出荷まで通す
+   /dango-run でログイン画面を追加して   # 計画から出荷まで通す(進行役を入れた場合)
    ```
 
 成果物(レビュー結果・決定ログ)は `~/.dango-pack/projects/{リポジトリ名}/` に残ります。
@@ -124,6 +125,7 @@ git pull          # リンク済みなので再インストール不要
 
 ```bash
 node bin/uninstall.mjs   # ~/.claude/skills/ の dango-pack リンクだけを外す
+node bin/uninstall.mjs --only=dango-run   # 指定した役だけ外す
 ```
 
 dango-pack 本体のディレクトリと成果物(`~/.dango-pack/`)は残ります。完全に消すには
@@ -136,7 +138,7 @@ dango-pack 本体のディレクトリと成果物(`~/.dango-pack/`)は残りま
 | `/dango-*` が候補に出ない | Claude Code を完全に再起動。`ls ~/.claude/skills/` にリンクがあるか確認 |
 | `install.mjs` でエラー | `node --version` が 18 以上か確認。`~/.claude/skills/` の書き込み権限を確認 |
 | Codex委譲が動かない | `codex --version` が通るか確認。無ければその工程は自動でClaude側にフォールバック |
-| 既存スキルと名前が衝突 | `install.mjs` は同名を上書きします。残したいものがあれば事前に退避 |
+| 既存スキルと名前が衝突 | `install.mjs` は飛ばして知らせます。入れ替えるなら、今のものを退避してから再実行 |
 
 ## ロードマップ
 

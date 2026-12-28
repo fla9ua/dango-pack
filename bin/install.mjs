@@ -2,114 +2,95 @@
 // dango-pack のスキルを Claude Code が読む ~/.claude/skills/ にリンクする。
 // シンボリックリンクなので、リポジトリを更新すれば即反映される。
 //
-//   node bin/install.mjs                          全スキルを導入(TTYなら対話選択)
-//   node bin/install.mjs --only=dango-review,dango-seo   指定したスキルだけ導入
-//   node bin/install.mjs --all                     対話をスキップして全スキルを導入
+//   node bin/install.mjs                  専門家の役を導入(TTYなら対話選択)
+//   node bin/install.mjs --only=dango-run 指定したスキルを追加(ほかのリンクは外さない)
+//   node bin/install.mjs --all            進行役も含めた全スキルを導入
+//
+// 同名のフォルダ・ファイル・別の場所へのリンクがあるときは、消さずに飛ばして終了コード 1。
 
-import { symlinkSync, mkdirSync, existsSync, lstatSync, rmSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
-import { homedir } from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { symlinkSync, mkdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
+import {
+  EXPERTS, COORDINATORS, ALL_SKILLS, skillsDir, target,
+  inspect, linkedSkills, updateGuide, parseArgs,
+} from './lib.mjs';
 
-const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const skillsDir = join(repoRoot, 'skills');
-const target = join(homedir(), '.claude', 'skills');
-
-const allSkills = readdirSync(skillsDir)
-  .filter((name) => lstatSync(join(skillsDir, name)).isDirectory())
-  .sort();
-
-function parseOnlyFlag(argv) {
-  for (const arg of argv) {
-    const m = arg.match(/^--only=(.+)$/);
-    if (m) return m[1].split(',').map((s) => s.trim()).filter(Boolean);
-  }
-  const idx = argv.indexOf('--only');
-  if (idx !== -1 && argv[idx + 1]) {
-    return argv[idx + 1].split(',').map((s) => s.trim()).filter(Boolean);
-  }
-  return null;
-}
-
-function validateNames(names) {
-  const invalid = names.filter((n) => !allSkills.includes(n));
-  if (invalid.length) {
-    console.error(`未知のスキル名: ${invalid.join(', ')}`);
-    console.error(`選べるスキル: ${allSkills.join(', ')}`);
-    process.exit(1);
-  }
+// 指定が無いときに入れるもの。専門家と、すでに入れてある進行役。
+function defaultSelection() {
+  return [...EXPERTS, ...COORDINATORS.filter((n) => ['ours', 'stale'].includes(inspect(n).kind))];
 }
 
 async function promptSelection() {
-  console.log('導入するスキルを選んでください(番号をカンマ区切り。Enterのみで全部):\n');
-  allSkills.forEach((name, i) => console.log(`  ${i + 1}. ${name}`));
+  const notes = { ours: '(導入済み)', clone: '(別の dango-pack から導入済み)', other: '(同名の別物あり)' };
+  const list = (names) => {
+    for (const name of names) {
+      console.log(`  ${ALL_SKILLS.indexOf(name) + 1}. ${name}${notes[inspect(name).kind] ?? ''}`);
+    }
+  };
+  console.log('追加するスキルを選んでください(番号をカンマ区切り。all で全部)。');
+  console.log('選ばなかったスキルの導入済みリンクは外しません。');
+  console.log('\n専門家の役(標準):');
+  list(EXPERTS);
+  console.log('\n進行役(選んだ人だけ。Banto など別の進行役を使うなら不要):');
+  list(COORDINATORS);
+  console.log('\nEnter のみ: 専門家の役と、導入済みの進行役');
   const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const answer = (await rl.question('\n> ')).trim();
+  const answer = (await rl.question('> ')).trim();
   rl.close();
-  if (!answer || answer === 'all') return allSkills;
-  const picked = answer.split(',').map((s) => s.trim()).filter(Boolean).map((tok) => {
-    const idx = Number(tok);
-    return Number.isInteger(idx) && idx >= 1 && idx <= allSkills.length ? allSkills[idx - 1] : tok;
-  });
-  validateNames(picked);
-  return [...new Set(picked)];
+  if (!answer) return defaultSelection();
+  if (answer === 'all') return ALL_SKILLS;
+  const picked = answer.split(',').map((s) => s.trim()).filter(Boolean).map((tok) => ALL_SKILLS[Number(tok) - 1] ?? tok);
+  return parseArgs([`--only=${picked.join(',')}`]).only;
 }
 
-// bullet 行(`- \`dango-x\` ...`)に含まれるスキル名が選択外なら、その行だけ間引く。
-// スキル名を含まない行(見出し・地の文)はそのまま残す。
-function filterTemplate(text, selected) {
-  return text
-    .split('\n')
-    .filter((line) => {
-      if (!line.startsWith('- ')) return true;
-      const mentioned = [...line.matchAll(/`(dango-[a-z]+)`/g)].map((m) => m[1]);
-      if (mentioned.length === 0) return true;
-      return mentioned.some((name) => selected.includes(name));
-    })
-    .join('\n');
-}
-
-const argv = process.argv.slice(2);
-const onlyFlag = parseOnlyFlag(argv);
+const args = parseArgs(process.argv.slice(2), ['--all']);
 
 let selected;
-if (onlyFlag) {
-  validateNames(onlyFlag);
-  selected = [...new Set(onlyFlag)];
-} else if (argv.includes('--all')) {
-  selected = allSkills;
+if (args.all) {
+  selected = ALL_SKILLS;
+} else if (args.only) {
+  selected = args.only;
 } else if (process.stdin.isTTY) {
   selected = await promptSelection();
 } else {
-  selected = allSkills;
-  console.log('(非対話環境のため全スキルを導入します。選びたい場合は --only=<skill1>,<skill2> を指定してください)');
+  selected = defaultSelection();
+  console.log('(非対話環境のため、専門家の役と導入済みの進行役を入れます。進行役も入れるなら --all か --only=<skill>)');
 }
 
 mkdirSync(target, { recursive: true });
 
+const skipped = [];
 for (const name of selected) {
-  const src = join(skillsDir, name);
-  const dest = join(target, name);
-  if (existsSync(dest) || lstatSync(dest, { throwIfNoEntry: false })) {
-    rmSync(dest, { recursive: true, force: true });
+  const current = inspect(name);
+  const { dest, kind, link } = current;
+  if (kind === 'other' || kind === 'clone') {
+    skipped.push(current);
+    continue;
   }
-  symlinkSync(src, dest, 'dir');
+  if (kind === 'stale') console.log(`リンク切れを張り直します: ${name}(元のリンク先: ${link})`);
+  // recursive を付けない。消すのはリンクだけ。
+  if (kind !== 'none') rmSync(dest);
+  symlinkSync(join(skillsDir, name), dest, 'dir');
   console.log(`linked: ${name} -> ${dest}`);
 }
 
-// 役割ガイドを ~/.claude/CLAUDE.md に注入(マーカー間を冪等に upsert)。
-// 導入したスキルだけが役割ガイドに載るよう、選択外のスキルに言及する行は間引く。
-const START = '<!-- dango-pack:start -->';
-const END = '<!-- dango-pack:end -->';
-const claudeMd = join(homedir(), '.claude', 'CLAUDE.md');
-const section = filterTemplate(readFileSync(join(repoRoot, 'templates', 'claude-md-section.md'), 'utf8').trim(), selected);
-const block = `${START}\n${section}\n${END}`;
-let md = existsSync(claudeMd) ? readFileSync(claudeMd, 'utf8') : '';
-const re = new RegExp(`${START}[\\s\\S]*?${END}`);
-md = re.test(md) ? md.replace(re, block) : `${md.trimEnd()}\n\n${block}\n`;
-mkdirSync(dirname(claudeMd), { recursive: true });
-writeFileSync(claudeMd, md.replace(/^\n+/, ''));
-console.log(`updated: ${claudeMd}(役割ガイドを注入)`);
+// 役割ガイドは、今回選んだものではなく、いま実際にリンクされているものに合わせる。
+const linked = linkedSkills();
+const guideOk = updateGuide(linked, { add: true });
 
-console.log('\n完了。Claude Code を再読込してください。');
+console.log(`\nいま入っている役: ${linked.join(', ') || 'なし'}`);
+console.log('外すには: node bin/uninstall.mjs --only=<skill>(指定なしで全部)');
+
+if (skipped.length) {
+  console.error('\n次のスキルは、同じ名前のものがあるため飛ばしました(何も消していません):');
+  for (const { name, dest, kind, link } of skipped) {
+    const what = kind === 'clone' ? `別の dango-pack へのリンク(${link})` : link ? `別の場所へのリンク(${link})` : '自分のフォルダまたはファイル';
+    console.error(`  - ${name}: ${dest} は${what}`);
+  }
+  console.error('このリポジトリのものを入れるには、上のパスを ~/.claude/skills/ の外へ退避してから、次を実行してください:');
+  console.error(`  node bin/install.mjs --only=${skipped.map((s) => s.name).join(',')}`);
+}
+
+if (skipped.length || !guideOk) process.exitCode = 1;
+else console.log('\n完了。Claude Code を再読込してください。');

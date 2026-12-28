@@ -16,15 +16,18 @@ node bin/install.mjs
 
 - これは `skills/` を `~/.claude/skills/` にシンボリックリンクし、役割ガイドを
   `~/.claude/CLAUDE.md` に冪等に注入する(依存ゼロ・ビルド不要)。
-- 実行後、`linked: <役割名> -> ...` が役割の数だけ出れば成功。
+- 指定なしで入るのは専門家の6役(review / legal / seo / spec / pr / incident)と、導入済みの
+  進行役(run / plan / ship)。進行役も入れるなら `--all` か `--only` を付ける。
+- 実行後、`linked: <役割名> -> ...` が対象の数だけ出て、終了コードが 0 なら成功。
+- 同名のフォルダ・ファイル・別の場所へのリンクがある役は、消さずに飛ばして終了コード 1 になる。
+  表示された名前と対処をユーザーに伝える。勝手に退避・削除しない。
 - 完了したら「Claude Code を再読込(再起動 or 新規セッション)してください」と伝える。
 - 失敗時は `node --version`(18 以上か)と `~/.claude/skills/` の書き込み権限を確認する。
 
-**一部の役割だけ入れたい場合**は、Bash 経由で実行すると標準入力が TTY にならず
-対話選択が効かないため、`node bin/install.mjs` を素で実行する前に「全部入れるか
-/一部だけか」をユーザーに確認し、一部でよければ役割名を聞いて
-`node bin/install.mjs --only=dango-review,dango-seo` のように `--only` で指定する
-(選べる役割名は `ls skills/` で確認できる)。
+**役割を選びたい場合**は、Bash 経由だと標準入力が TTY にならず対話選択が効かないため、
+実行前に「専門家の6役だけか、進行役も入れるか、一部だけか」をユーザーに確認する。
+全部なら `--all`、選ぶなら `node bin/install.mjs --only=dango-review,dango-seo`
+(役割名は `ls skills/` で確認できる)。`--only` は追加で、ほかの導入済みリンクは外さない。
 
 ## 更新
 
@@ -49,6 +52,9 @@ node bin/uninstall.mjs
 
 `~/.claude/skills/` の dango-pack リンクと、注入した CLAUDE.md セクションだけを外す。
 本体ディレクトリと成果物(`~/.dango-pack/`)は残す旨を伝える。
+
+一部の役割だけ外すときは `node bin/uninstall.mjs --only=dango-run,dango-plan,dango-ship`
+のように指定する(役割ガイドは残りの役に合わせて更新される)。
 
 ## 検証(任意)
 
