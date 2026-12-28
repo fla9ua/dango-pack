@@ -4,12 +4,13 @@
 // - name がディレクトリ名と一致するか
 // - 本文が参照する sections/*.md が実在するか
 // - lib.mjs の専門家/進行役のどちらか一方に、全スキルが載っているか
+// - プラグイン定義(.claude-plugin/marketplace.json)が、役の区別と版に合っているか
 // 失敗があれば非ゼロで終了(CI で利用)。
 
 import { readFileSync, readdirSync, existsSync, lstatSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ALL_SKILLS } from "./lib.mjs";
+import { ALL_SKILLS, EXPERTS, COORDINATORS } from "./lib.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const skillsDir = join(repoRoot, "skills");
@@ -63,6 +64,53 @@ for (const name of readdirSync(skillsDir)) {
 for (const name of ALL_SKILLS) {
   if (!existsSync(join(skillsDir, name)))
     errors.push(`${name}: bin/lib.mjs にありますが skills/ にありません`);
+}
+
+checkPlugins();
+
+// プラグインの定義は marketplace.json だけに置く。2つのプラグインがリポジトリ直下を
+// 共有するので、plugin.json を置くと両方がそれを読み、名前が混ざる。
+function checkPlugins() {
+  const file = ".claude-plugin/marketplace.json";
+  if (existsSync(join(repoRoot, ".claude-plugin", "plugin.json")))
+    errors.push(".claude-plugin/plugin.json は置かないでください(定義は marketplace.json に書きます)");
+  if (existsSync(join(repoRoot, "agents")))
+    errors.push("agents/ は両方のプラグインに読まれます。reviewers/ に置いて marketplace.json の agents に足してください");
+
+  let plugins, version;
+  try {
+    ({ plugins } = JSON.parse(readFileSync(join(repoRoot, file), "utf8")));
+    ({ version } = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8")));
+    if (!Array.isArray(plugins)) throw new Error("plugins がありません");
+  } catch (e) {
+    errors.push(`${file} か package.json を読めません: ${e.message}`);
+    return;
+  }
+
+  const reviewersDir = join(repoRoot, "reviewers");
+  const reviewers = existsSync(reviewersDir)
+    ? readdirSync(reviewersDir).filter((n) => n.endsWith(".md")).map((n) => `./reviewers/${n}`)
+    : [];
+  const expected = {
+    "dango-pack": { skills: EXPERTS, agents: reviewers },
+    "dango-pack-lead": { skills: COORDINATORS, agents: [] },
+  };
+  const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+
+  if (!same(plugins.map((p) => p.name), Object.keys(expected)))
+    errors.push(`${file}: プラグインは ${Object.keys(expected).join(" と ")} の2つにしてください`);
+  for (const plugin of plugins) {
+    const want = expected[plugin.name];
+    if (!want) continue;
+    const at = `${file} の ${plugin.name}`;
+    if (plugin.source !== "./") errors.push(`${at}: source は "./" にしてください`);
+    if (plugin.version !== version)
+      errors.push(`${at}: version "${plugin.version}" が package.json の "${version}" と違います`);
+    if (!same(plugin.skills ?? [], want.skills.map((n) => `./skills/${n}`)))
+      errors.push(`${at}: skills が bin/lib.mjs の区別と違います(${want.skills.join(", ")})`);
+    if (!same(plugin.agents ?? [], want.agents))
+      errors.push(`${at}: agents は [${want.agents.join(", ")}] にしてください`);
+  }
 }
 
 if (errors.length) {

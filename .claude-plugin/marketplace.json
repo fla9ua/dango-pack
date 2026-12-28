@@ -1,0 +1,50 @@
+{
+  "name": "dango-pack",
+  "description": "日本のチーム開発向けの役割(スキル)を配るマーケットプレイス",
+  "owner": {
+    "name": "fla9ua"
+  },
+  "plugins": [
+    {
+      "name": "dango-pack",
+      "source": "./",
+      "description": "日本のチーム開発向けの専門家の6役(日本語レビュー・法務・SEO/AIO・設計書・PRレビュー・障害報告)",
+      "version": "0.6.0",
+      "author": {
+        "name": "fla9ua"
+      },
+      "homepage": "https://github.com/fla9ua/dango-pack#readme",
+      "repository": "https://github.com/fla9ua/dango-pack",
+      "license": "MIT",
+      "keywords": ["claude-code", "japanese", "code-review", "legal", "seo"],
+      "skills": [
+        "./skills/dango-review",
+        "./skills/dango-legal",
+        "./skills/dango-seo",
+        "./skills/dango-spec",
+        "./skills/dango-pr",
+        "./skills/dango-incident"
+      ],
+      "agents": ["./reviewers/jp-reviewer.md"]
+    },
+    {
+      "name": "dango-pack-lead",
+      "source": "./",
+      "description": "dango-pack の進行役3つ(dango-run・dango-plan・dango-ship)。使いたい人だけ追加する",
+      "version": "0.6.0",
+      "author": {
+        "name": "fla9ua"
+      },
+      "homepage": "https://github.com/fla9ua/dango-pack#readme",
+      "repository": "https://github.com/fla9ua/dango-pack",
+      "license": "MIT",
+      "keywords": ["claude-code", "japanese", "workflow"],
+      "dependencies": ["dango-pack"],
+      "skills": [
+        "./skills/dango-run",
+        "./skills/dango-plan",
+        "./skills/dango-ship"
+      ]
+    }
+  ]
+}
