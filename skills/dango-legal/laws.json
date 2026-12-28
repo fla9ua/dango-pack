@@ -1,0 +1,173 @@
+{
+  "note": "laws は scripts/law-check.mjs が e-Gov の現行版と比べる。documents は自動では比べられないので、使う前に人が最新版を見る。版を更新するときは、条文を sections と突き合わせてから revisionId・enforcedOn・checkedOn を書き換える。",
+  "laws": [
+    {
+      "lawId": "351AC0000000057",
+      "title": "特定商取引に関する法律",
+      "revisionId": "351AC0000000057_20260812_508AC0000000064",
+      "enforcedOn": "2026-08-12",
+      "checkedOn": "2026-12-29",
+      "sections": ["tokushoho.md"]
+    },
+    {
+      "lawId": "351M50000400089",
+      "title": "特定商取引に関する法律施行規則",
+      "revisionId": "351M50000400089_20260521_508M60000402002",
+      "enforcedOn": "2026-05-21",
+      "checkedOn": "2026-12-29",
+      "sections": ["tokushoho.md"]
+    },
+    {
+      "lawId": "415AC0000000057",
+      "title": "個人情報の保護に関する法律",
+      "revisionId": "415AC0000000057_20261102_508AC0000000062",
+      "enforcedOn": "2026-11-02",
+      "checkedOn": "2026-12-29",
+      "sections": ["privacy-policy.md"]
+    },
+    {
+      "lawId": "415CO0000000507",
+      "title": "個人情報の保護に関する法律施行令",
+      "revisionId": "415CO0000000507_20261201_508CO0000000361",
+      "enforcedOn": "2026-12-01",
+      "checkedOn": "2026-12-29",
+      "sections": ["privacy-policy.md"]
+    },
+    {
+      "lawId": "428M60020000003",
+      "title": "個人情報の保護に関する法律施行規則",
+      "revisionId": "428M60020000003_20260614_508M60020000002",
+      "enforcedOn": "2026-06-14",
+      "checkedOn": "2026-12-29",
+      "sections": ["privacy-policy.md"]
+    },
+    {
+      "lawId": "359AC0000000086",
+      "title": "電気通信事業法",
+      "revisionId": "359AC0000000086_20260527_507AC0000000046",
+      "enforcedOn": "2026-05-27",
+      "checkedOn": "2026-12-29",
+      "sections": ["privacy-policy.md"]
+    },
+    {
+      "lawId": "360M50001000025",
+      "title": "電気通信事業法施行規則",
+      "revisionId": "360M50001000025_20261101_508M60000008120",
+      "enforcedOn": "2026-11-01",
+      "checkedOn": "2026-12-29",
+      "sections": ["privacy-policy.md"]
+    },
+    {
+      "lawId": "363AC0000000108",
+      "title": "消費税法",
+      "revisionId": "363AC0000000108_20261218_508AC0000000102",
+      "enforcedOn": "2026-12-18",
+      "checkedOn": "2026-12-29",
+      "sections": ["invoice.md", "tokushoho.md"]
+    },
+    {
+      "lawId": "363CO0000000360",
+      "title": "消費税法施行令",
+      "revisionId": "363CO0000000360_20261101_507CO0000000125",
+      "enforcedOn": "2026-11-01",
+      "checkedOn": "2026-12-29",
+      "sections": ["invoice.md"]
+    },
+    {
+      "lawId": "363M50000040053",
+      "title": "消費税法施行規則",
+      "revisionId": "363M50000040053_20261211_508M60000040019",
+      "enforcedOn": "2026-12-11",
+      "checkedOn": "2026-12-29",
+      "sections": ["invoice.md"]
+    },
+    {
+      "lawId": "508AC0000000102",
+      "title": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律",
+      "revisionId": "508AC0000000102_20261218_000000000000000",
+      "enforcedOn": "2026-12-18",
+      "checkedOn": "2026-12-29",
+      "sections": ["invoice.md"]
+    },
+    {
+      "lawId": "337AC0000000134",
+      "title": "不当景品類及び不当表示防止法",
+      "revisionId": "337AC0000000134_20260521_504AC0000000048",
+      "enforcedOn": "2026-05-21",
+      "checkedOn": "2026-12-29",
+      "sections": ["keihyoho.md"]
+    }
+  ],
+  "documents": [
+    {
+      "title": "通信販売広告について(特定商取引法ガイド)",
+      "publisher": "消費者庁",
+      "url": "https://www.no-trouble.caa.go.jp/what/mailorder/advertising.html",
+      "checkedOn": "2026-12-29",
+      "sections": ["tokushoho.md"]
+    },
+    {
+      "title": "通信販売広告Q&A(特定商取引法ガイド)",
+      "publisher": "消費者庁",
+      "url": "https://www.no-trouble.caa.go.jp/qa/advertising.html",
+      "checkedOn": "2026-12-29",
+      "sections": ["tokushoho.md"]
+    },
+    {
+      "title": "通信販売の申込み段階における表示についてのガイドライン",
+      "publisher": "消費者庁",
+      "url": "https://www.no-trouble.caa.go.jp/pdf/20230421la02_09.pdf",
+      "checkedOn": "2026-12-29",
+      "sections": ["tokushoho.md"]
+    },
+    {
+      "title": "FAQ(Q&A 1-62、7-53、8-10、10-25)",
+      "publisher": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/all_faq_index/",
+      "checkedOn": "2026-12-29",
+      "sections": ["privacy-policy.md"]
+    },
+    {
+      "title": "外部送信規律FAQ(問1-12、1-13)",
+      "publisher": "総務省",
+      "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/gaibusoushin_kiritsu_00002.html",
+      "checkedOn": "2026-12-29",
+      "sections": ["privacy-policy.md"]
+    },
+    {
+      "title": "インボイスQ&A(問18、24、33、57)",
+      "publisher": "国税庁",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/qa_invoice_mokuji.htm",
+      "checkedOn": "2026-12-29",
+      "sections": ["invoice.md"]
+    },
+    {
+      "title": "令和8年度税制改正特集(インボイス制度に関するお知らせ)",
+      "publisher": "国税庁",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026004-066_02.pdf",
+      "checkedOn": "2026-12-29",
+      "sections": ["invoice.md"]
+    },
+    {
+      "title": "景品表示法ガイドブック(2026年3月改訂版)",
+      "publisher": "消費者庁",
+      "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/assets/representation_cms201_260723_01.pdf",
+      "checkedOn": "2026-12-29",
+      "sections": ["keihyoho.md"]
+    },
+    {
+      "title": "ステマ告示(令和5年内閣府告示第19号)の運用基準",
+      "publisher": "消費者庁",
+      "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf",
+      "checkedOn": "2026-12-29",
+      "sections": ["keihyoho.md"]
+    },
+    {
+      "title": "不当な価格表示についての景品表示法上の考え方",
+      "publisher": "消費者庁",
+      "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf",
+      "checkedOn": "2026-12-29",
+      "sections": ["keihyoho.md"]
+    }
+  ]
+}
