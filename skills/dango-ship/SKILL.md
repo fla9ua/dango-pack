@@ -1,7 +1,7 @@
 ---
 name: dango-ship
 version: 0.1.3
-description: "出荷役 — 日本語のコミット規約とPR本文で変更を締める。(dango-pack)"
+description: "出荷役 — 日本語のコミット規約とPR本文で変更を締める。Banto など別の進行役を使うときは使わない。(dango-pack)"
 allowed-tools:
   - Read
   - Grep

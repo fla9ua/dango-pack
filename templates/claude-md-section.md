@@ -19,7 +19,7 @@
 - まとまった実装を終えたら `dango-run` で計画→実装→レビュー→出荷を回すか提案する。
 - 広告・宣伝文言や課金・個人情報が絡むなら `dango-legal` も併せて確認すること。
 
-提案に乗ったあとは、判定・状態管理(`dango-review` の点検や `bin/dango-state.mjs`
+提案に乗ったあとは、判定・状態管理([[dango-review|`dango-review` の点検や ]]`bin/dango-state.mjs`
 の `verdict`/`gate` など、`~/.dango-pack` 配下を読み書きするだけの非破壊操作)は
-**確認を取らず自動で回す**。コード修正(`Edit`)・出荷(`dango-ship`)・外部公開など
+**確認を取らず自動で回す**。コード修正(`Edit`)[[dango-ship|・出荷(`dango-ship`)]]・外部公開など
 **外向き/破壊的な操作の前だけ**人間に確認する。

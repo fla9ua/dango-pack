@@ -26,7 +26,9 @@ dango-pack の役割は **SKILL.md 1枚**が単位です。コードはほぼ要
 4. オーケストレータ(`dango-run`)のフローに組み込みたい場合は、その SKILL.md の
    フローに1ステップ追記する。
 
-5. `node bin/install.mjs` でリンクし、Claude Code を再読込して試す。
+5. `bin/lib.mjs` の `EXPERTS`(専門家)か `COORDINATORS`(進行役)に名前を足す。
+
+6. `node bin/install.mjs --only=dango-<役割名>` でリンクし、Claude Code を再読込して試す。
 
 ## 設計の原則
 
@@ -43,6 +45,7 @@ dango-pack の役割は **SKILL.md 1枚**が単位です。コードはほぼ要
 2. 変更を入れ、ローカル検証を通す:
    ```bash
    node bin/validate.mjs   # SKILL.md の体裁・sections 参照切れを検査
+   node --test             # インストーラーのテスト
    node bin/install.mjs    # 実際にリンクして挙動を確認
    ```
 3. PR を作成。CI(`node bin/validate.mjs` ほか)が通ること。

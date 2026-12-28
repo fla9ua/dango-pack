@@ -5,6 +5,10 @@
 [セマンティックバージョニング](https://semver.org/lang/ja/) を採用します。
 
 ## [Unreleased]
+### Changed
+- 指定なしのインストールは専門家の6役だけになりました。進行役(`dango-run`・`dango-plan`・`dango-ship`)は `--all` か `--only` で追加します。導入済みの進行役は残ります。`uninstall.mjs --only=` で個別に外せます。
+### Fixed
+- インストーラーが同名の自作スキルを消さず、飛ばして知らせるようになりました。`CLAUDE.md` のマーカーの外側も変えません。
 
 ## [0.6.0] - 2026-12-04
 ### Added

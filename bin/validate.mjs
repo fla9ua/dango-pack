@@ -3,11 +3,13 @@
 // - 各 skills/*/SKILL.md の frontmatter(name/description/allowed-tools)
 // - name がディレクトリ名と一致するか
 // - 本文が参照する sections/*.md が実在するか
+// - lib.mjs の専門家/進行役のどちらか一方に、全スキルが載っているか
 // 失敗があれば非ゼロで終了(CI で利用)。
 
 import { readFileSync, readdirSync, existsSync, lstatSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ALL_SKILLS } from "./lib.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const skillsDir = join(repoRoot, "skills");
@@ -16,6 +18,9 @@ const errors = [];
 for (const name of readdirSync(skillsDir)) {
   const dir = join(skillsDir, name);
   if (!lstatSync(dir).isDirectory()) continue;
+  const listed = ALL_SKILLS.filter((n) => n === name).length;
+  if (listed !== 1)
+    errors.push(`${name}: bin/lib.mjs の EXPERTS / COORDINATORS のどちらか一方に書いてください`);
   const skillPath = join(dir, "SKILL.md");
   if (!existsSync(skillPath)) {
     errors.push(`${name}: SKILL.md がありません`);
@@ -53,6 +58,11 @@ for (const name of readdirSync(skillsDir)) {
     if (!existsSync(join(dir, "templates", ref)))
       errors.push(`${name}: 参照先 templates/${ref} が存在しません`);
   }
+}
+
+for (const name of ALL_SKILLS) {
+  if (!existsSync(join(skillsDir, name)))
+    errors.push(`${name}: bin/lib.mjs にありますが skills/ にありません`);
 }
 
 if (errors.length) {

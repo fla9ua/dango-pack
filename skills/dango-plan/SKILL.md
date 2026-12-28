@@ -1,7 +1,7 @@
 ---
 name: dango-plan
 version: 0.1.3
-description: "PdM役 — 要望を要件・受け入れ条件・作業分解に落とし、日本市場の前提も補う。(dango-pack)"
+description: "PdM役 — 要望を要件・受け入れ条件・作業分解に落とし、日本市場の前提も補う。Banto など別の進行役を使うときは使わない。(dango-pack)"
 allowed-tools:
   - Read
   - Grep
