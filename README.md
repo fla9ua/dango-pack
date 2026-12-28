@@ -6,7 +6,7 @@
 
 Claude Code に足す、日本語と日本の実務の専門家
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![version](https://img.shields.io/badge/version-0.6.0-blue.svg) [![CI](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![version](https://img.shields.io/badge/version-0.7.0-blue.svg) [![CI](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/fla9ua/dango-pack/actions/workflows/ci.yml)
 
 [入れ方](#入れ方) · [専門家の6役](#専門家の6役) · [Banto と一緒に使う](#banto-と一緒に使う) · [法務チェックの範囲](#法務チェックでできることできないこと)
 

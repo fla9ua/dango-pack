@@ -9,7 +9,7 @@
       "name": "dango-pack",
       "source": "./",
       "description": "日本のチーム開発向けの専門家の6役(日本語レビュー・法務・SEO/AIO・設計書・PRレビュー・障害報告)",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "author": {
         "name": "fla9ua"
       },
@@ -31,7 +31,7 @@
       "name": "dango-pack-lead",
       "source": "./",
       "description": "dango-pack の進行役3つ(dango-run・dango-plan・dango-ship)。使いたい人だけ追加する",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "author": {
         "name": "fla9ua"
       },
